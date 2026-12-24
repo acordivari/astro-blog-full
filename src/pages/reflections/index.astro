@@ -18,7 +18,7 @@ const sortedReflections = reflections.sort(
     {sortedReflections.length > 0 ? (
       sortedReflections.map((post) => (
         <article class="post-row">
-          <a href={`/reflections/${post.slug}`}>
+          <a href={`/reflections/${post.id}`}>
             <div class="post-body">
               <h2>{post.data.title}</h2>
               <p>{post.data.description}</p>

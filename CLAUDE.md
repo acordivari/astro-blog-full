@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Personal site/blog (Astro 5 + MDX), deployed at https://thisisandrew.me.
+Personal site/blog (Astro 7 + MDX), deployed at https://thisisandrew.me.
 
 ## Commands
 
@@ -13,11 +13,11 @@ npm run build        # astro build; postbuild runs Pagefind indexing over dist/
 npm run preview      # serve built dist/
 ```
 
-No lint or test setup. Deploy: push to `main` → Netlify builds automatically (`netlify.toml`, Node 20, publishes `dist/`).
+No lint or test setup. Deploy: push to `main` → Netlify builds automatically (`netlify.toml`, Node 24, publishes `dist/`).
 
 ## Architecture
 
-Static Astro site. File-based routes under `src/pages/`; each content section (reviews, reflections, movement, learning, fabrics, journal) has `src/pages/<section>/index.astro` (listing) + `[...slug].astro` (detail), backed by a content collection in `src/content/<section>/` with Zod schemas in `src/content/config.ts`. Most collections share a `title/description/publishDate/tags/draft` shape; listing pages filter out `draft: true`.
+Static Astro site. File-based routes under `src/pages/`; each content section (reviews, reflections, movement, learning, fabrics, journal) has `src/pages/<section>/index.astro` (listing) + `[...slug].astro` (detail), backed by a content collection in `src/content/<section>/` with Zod schemas in `src/content.config.ts`. Most collections share a `title/description/publishDate/tags/draft` shape; listing pages filter out `draft: true`.
 
 - **Layout/styles:** single shared layout `src/layouts/BaseLayout.astro` — contains the nav (`navLinks` array; add new top-level pages there), the Pagefind search modal, and a global `<style is:global>` block defining the design tokens (`--color-bg`, `--color-text`, `--color-muted`, `--color-border`, `--font-display` etc.). Pages style themselves with scoped `<style>` blocks using those vars. There are no standalone .css files.
 - **Search:** Pagefind, indexed at postbuild (`dist/` → copied into `public/pagefind/`), loaded in BaseLayout. New content is searchable automatically after a build.

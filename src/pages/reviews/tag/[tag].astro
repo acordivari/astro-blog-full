@@ -38,7 +38,7 @@ const allTags = [...new Set(allReviews.flatMap((post) => post.data.tags))].sort(
   <section class="posts">
     {sortedPosts.map((post: any) => (
       <article class="post">
-        <a href={`/reviews/${post.slug}`}>
+        <a href={`/reviews/${post.id}`}>
           <h2>{post.data.title}</h2>
           <p>{post.data.description}</p>
           <div class="meta">

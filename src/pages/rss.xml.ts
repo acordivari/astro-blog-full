@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
           title: entry.data.title,
           description: entry.data.description,
           pubDate: entry.data.publishDate,
-          link: `/${section}/${entry.slug}/`,
+          link: `/${section}/${entry.id}/`,
         }))
       )
     )
@@ -27,7 +27,7 @@ export async function GET(context: APIContext) {
       title: entry.data.title,
       description: excerpt(entry.body),
       pubDate: entry.data.date,
-      link: `/journal/${entry.slug}/`,
+      link: `/journal/${entry.id}/`,
     }))
   );
 

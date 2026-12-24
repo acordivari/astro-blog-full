@@ -36,7 +36,7 @@ const familyLabels: Record<string, string> = {
           <div class="fabric-list">
             {items.map((fabric) => (
               <article class="fabric-entry">
-                <a href={`/fabrics/${fabric.slug}`}>
+                <a href={`/fabrics/${fabric.id}`}>
                   <div class="fabric-entry-inner">
                     <h3>{fabric.data.title}</h3>
                     <p>{fabric.data.description}</p>

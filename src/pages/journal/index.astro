@@ -24,7 +24,7 @@ const sorted = entries.sort(
     {sorted.length > 0 ? (
       sorted.map((entry) => (
         <article class="entry-row">
-          <a href={`/journal/${entry.slug}`}>
+          <a href={`/journal/${entry.id}`}>
             <div class="entry-meta">
               <time datetime={entry.data.date.toISOString()}>
                 {entry.data.date.toLocaleDateString('en-US', {

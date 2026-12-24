@@ -41,7 +41,7 @@ for (const [name, label] of Object.entries(sections)) {
     draftFiltered.has(name) ? ({ data }) => !data.draft : undefined
   );
   for (const entry of entries) {
-    pages[`${name}/${entry.slug}`] = {
+    pages[`${name}/${entry.id}`] = {
       title: entry.data.title,
       description: `${label} · thisisandrew.me`,
     };
