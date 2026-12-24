@@ -242,7 +242,7 @@ const squares = nestSquares(18);
       {sortedPosts.length > 0 ? (
         sortedPosts.map((post) => (
           <article class="post-row">
-            <a href={`/learning/${post.slug}`}>
+            <a href={`/learning/${post.id}`}>
               <div class="post-body">
                 <h3>{post.data.title}</h3>
                 <p>{post.data.description}</p>

@@ -37,7 +37,7 @@ const allBrands = [...new Set(reviews.map((post) => post.data.brand).filter(Bool
     {sortedReviews.length > 0 ? (
       sortedReviews.map((post) => (
         <article class="post-row">
-          <a href={`/reviews/${post.slug}`}>
+          <a href={`/reviews/${post.id}`}>
             <div class="post-body">
               <h2>{post.data.title}</h2>
               <p>{post.data.description}</p>

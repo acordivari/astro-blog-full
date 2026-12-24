@@ -115,7 +115,7 @@ const topTags = Object.entries(tagCounts)
             <div class="card-grid">
               {fabricGroups[fabric].map((post: any) => (
                 <article class="card">
-                  <a href={`/reviews/${post.slug}`}>
+                  <a href={`/reviews/${post.id}`}>
                     {post.data.image ? (
                       <div class="card-image">
                         <img src={post.data.image} alt={post.data.imageAlt || post.data.title} />
@@ -153,7 +153,7 @@ const topTags = Object.entries(tagCounts)
       <section class="card-grid">
         {sortedPosts.map((post: any) => (
           <article class="card">
-            <a href={`/reviews/${post.slug}`}>
+            <a href={`/reviews/${post.id}`}>
               {post.data.image ? (
                 <div class="card-image">
                   <img src={post.data.image} alt={post.data.imageAlt || post.data.title} />

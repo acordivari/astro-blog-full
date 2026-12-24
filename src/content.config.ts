@@ -1,8 +1,10 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 // Reviews collection - supports tags for search
 const reviews = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/reviews' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -25,7 +27,7 @@ const reviews = defineCollection({
 
 // Reflections collection - personal essays/thoughts
 const reflections = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/reflections' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -39,7 +41,7 @@ const reflections = defineCollection({
 
 // Movement collection - fitness, exercise, physical practice
 const movement = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/movement' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -54,7 +56,7 @@ const movement = defineCollection({
 
 // Learning collection - education, skills, knowledge
 const learning = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/learning' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -69,7 +71,7 @@ const learning = defineCollection({
 
 // Fabrics collection - fabric type essays and analysis
 const fabrics = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/fabrics' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -89,7 +91,7 @@ const fabrics = defineCollection({
 // Journal collection - engineering journal entries synced from ~/.claude/journal.
 // Only reviewed, secret-scanned entries are published here (read-only).
 const journal = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/journal' }),
   schema: z.object({
     title: z.string(),
     project: z.string(),
